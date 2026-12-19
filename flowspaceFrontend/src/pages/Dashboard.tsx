@@ -1,12 +1,32 @@
-import DashboardLayout from "../components/layout/DashboardLayout"
+import DashboardLayout from "../components/layout/DashboardLayout";
+import WelcomeSection from "../components/dashboard/WelcomeSection";
+import StatsCard from "../components/dashboard/StatsCard";
+import RecentProjects from "../components/dashboard/RecentProjects";
+import UpcomingTasks from "../components/dashboard/UpcomingTasks";
+import { stats } from "../data/mockData";
 
 const Dashboard = () => {
   return (
-   <DashboardLayout>
-     <h2 className="text-2xl font-bold">Dashboard</h2>
-   </DashboardLayout>
-  )
-}   
+    <DashboardLayout>
+      <div className="space-y-8">
+        <WelcomeSection />
 
+        <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          {stats.map((stat) => (
+            <StatsCard
+              key={stat.title}
+              title={stat.title}
+              value={stat.value}
+            />
+          ))}
+        </div>
 
-export default Dashboard
+        <RecentProjects />
+
+        <UpcomingTasks />
+      </div>
+    </DashboardLayout>
+  );
+};
+
+export default Dashboard;

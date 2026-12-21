@@ -7,7 +7,7 @@ type ProjectCardProps = {
   progress: number;
   color: string;
 };
-
+  
 const ProjectCard = ({
   name,
   completedTasks,

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import SignUp from "../signup";
 
 type AuthScreenProps = {
   mode: "signin" | "signup";
@@ -116,9 +117,36 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    navigate("/dashboard")
+    // navigate("/dashboard")
+
+    try{
+      const response = await fetch(`http://localhost:8000/auth/${isSignUp ? "register" : "login"}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: event.currentTarget.email.value,
+          password: event.currentTarget.password.value,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      const data = await response.json();
+      if (isSignUp) {
+        navigate("/signin");
+      } else {
+        localStorage.setItem("access_token", data.access_token);
+        navigate("/dashboard", { replace: true });
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
   };
 
   const inputClass =

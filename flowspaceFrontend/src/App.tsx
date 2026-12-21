@@ -2,6 +2,7 @@
 import SignUp from "./components/signup";
   import { BrowserRouter,Routes,Route,Navigate} from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
+import Workspaces from "./pages/Workspaces";
   function App(){
     return (
       <BrowserRouter>
@@ -10,6 +11,7 @@ import Dashboard from "./pages/Dashboard";
         <Route path="/signup" element={<SignUp/>}/>
         <Route path="/signin" element={<SignIn/>}/>
         <Route path="/dashboard" element={<Dashboard/>}/>
+        <Route path="/workspaces" element={<Workspaces/>}/>
 
       </Routes>
       

@@ -1,23 +1,47 @@
 import { X } from "lucide-react";
 import { useState } from "react";
+import type { Workspace } from "../../types";
+
 
 type CreateWorkspaceModalProps = {
   onClose: () => void;
+  onCreated: (workspace: Workspace) => void;
 };
 
 const CreateWorkspaceModal = ({
   onClose,
+  onCreated
 }: CreateWorkspaceModalProps) => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
+  const token = localStorage.getItem("access_token");
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    console.log({
-      name,
-      description,
-    });
+    try{
+      const response = await fetch("http://localhost:8000/workspace/create",{
+        method: "POST",
+        headers:{
+          "Content-Type": "application/json",
+           "Authorization": `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          name,
+          description
+        })
+      })
+
+      if (!response.ok) {
+        throw new Error("Failed to create workspace");
+      }
+
+      const data = await response.json();
+      onCreated(data);
+      onClose();
+    } catch (error) {
+      console.error("Error creating workspace:", error);
+    }
   };
 
   return (
@@ -30,7 +54,7 @@ const CreateWorkspaceModal = ({
         className="w-full max-w-md rounded-2xl bg-white p-6 text-left shadow-xl"
       >
 
-        {/* Modal header */}
+       
         <div className="flex items-center justify-between">
           <h2
             id="modal-title"
@@ -55,7 +79,7 @@ const CreateWorkspaceModal = ({
 
         <form onSubmit={handleSubmit} className="mt-6">
 
-          {/* Workspace name */}
+         
           <div>
             <label
               htmlFor="workspace-name"
@@ -76,7 +100,7 @@ const CreateWorkspaceModal = ({
             />
           </div>
 
-          {/* Workspace description */}
+          
           <div className="mt-5">
             <label
               htmlFor="workspace-description"
@@ -95,7 +119,7 @@ const CreateWorkspaceModal = ({
             />
           </div>
 
-          {/* Modal footer */}
+          
           <div className="mt-6 flex justify-end gap-3 border-t border-[#e1e8e1] pt-5">
 
             <button

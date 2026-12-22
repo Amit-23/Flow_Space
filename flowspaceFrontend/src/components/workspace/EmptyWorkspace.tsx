@@ -1,10 +1,10 @@
 import { LayoutGrid, Plus } from "lucide-react";
-import { useState } from "react";
-import CreateWorkspaceModal from "./CreateWorkspaceModal";
 
-const EmptyWorkspace = () => {
+type EmptyWorkspaceProps = {
+  onCreate: () => void;
+};
 
-    const [isOpen,setIsOpen] = useState(false);
+const EmptyWorkspace = ({ onCreate }: EmptyWorkspaceProps) => {
   return (
     <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#d3ded4] bg-white px-6 py-16 text-center">
 
@@ -27,17 +27,12 @@ const EmptyWorkspace = () => {
 
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={onCreate}
         className="mt-6 flex cursor-pointer items-center gap-2 rounded-lg bg-[#235440] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#193e30]"
       >
         <Plus size={18} />
         Create workspace
       </button>
-      {isOpen && (
-  <CreateWorkspaceModal
-    onClose={() => setIsOpen(false)}
-  />
-)}
 
     </div>
   );

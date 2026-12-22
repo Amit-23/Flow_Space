@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException,status
-from flowspacebackend.models.user import Workspace
+from flowspacebackend.models.user import User, Workspace
 from flowspacebackend.routers.auth import CurrentUser, DbDependency
 from flowspacebackend.schemas.workspace import WorkspaceCreate, WorkspaceResponse
 
@@ -14,4 +14,9 @@ def create_workspace(workspace:WorkspaceCreate,user:CurrentUser,db:DbDependency)
     db.refresh(new_workspace)
 
     return new_workspace
-    
+
+@router.get("/get",response_model=list[WorkspaceResponse],status_code=status.HTTP_200_OK)
+def get_workspaces(user:CurrentUser,db:DbDependency):
+    data = db.query(Workspace).where(Workspace.owner_id == user.id)
+
+    return data.all()

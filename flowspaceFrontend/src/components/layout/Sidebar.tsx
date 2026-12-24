@@ -6,8 +6,9 @@ import {
   Settings,
   ChevronDown,
 } from "lucide-react";
+import type { Workspace } from "../../types";
 
-const Sidebar = () => {
+const Sidebar = ({workspace}: {workspace: Workspace}) => {
   return (
     <aside className="flex h-screen w-64 shrink-0 flex-col border-r border-[#DCE4DD] bg-[#EDF2EE] p-4">
       {/* Logo */}
@@ -23,13 +24,11 @@ const Sidebar = () => {
         </span>
       </div>
 
-      {/* Workspace */}
       <button className="mb-8 flex items-center justify-between rounded-lg border border-[#DCE4DD] bg-white p-3 text-sm font-medium text-[#235440]">
-        My Workspace
+        {workspace.name}
         <ChevronDown size={16} />
       </button>
 
-      {/* Navigation */}
       <p className="mb-3 px-3 text-xs font-semibold tracking-wider text-gray-500">
         WORKSPACE
       </p>

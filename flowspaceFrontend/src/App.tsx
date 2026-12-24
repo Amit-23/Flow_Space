@@ -1,8 +1,8 @@
   import SignIn from "./components/signin";
 import SignUp from "./components/signup";
-  import { BrowserRouter,Routes,Route,Navigate} from "react-router-dom";
-import Dashboard from "./pages/Dashboard";
+import { BrowserRouter,Routes,Route,Navigate} from "react-router-dom";
 import Workspaces from "./pages/Workspaces";
+import WorkspaceDashboard from "./components/workspace/WorkspaceDashboard";
   function App(){
     return (
       <BrowserRouter>
@@ -10,8 +10,8 @@ import Workspaces from "./pages/Workspaces";
         <Route path="/" element={<Navigate to="/signup"/>}/>
         <Route path="/signup" element={<SignUp/>}/>
         <Route path="/signin" element={<SignIn/>}/>
-        <Route path="/dashboard" element={<Dashboard/>}/>
         <Route path="/workspaces" element={<Workspaces/>}/>
+        <Route path="/workspaces/:workspaceId" element={<WorkspaceDashboard/>}/>
 
       </Routes>
       
@@ -19,4 +19,4 @@ import Workspaces from "./pages/Workspaces";
       
     );
   }
-  export default App;
+  export default App; 

@@ -1,10 +1,11 @@
 import { ChevronRight } from "lucide-react";
+import type { Workspace } from "../../types";
 
-const Header = () => {
+const Header = ({workspace}:{workspace:Workspace}) => {
   return (
     <header className="flex h-16 shrink-0 items-center justify-between border-b border-[#DCE4DD] bg-white px-8">
       <div className="flex items-center gap-2 text-sm text-gray-500">
-        <span>Workspace</span>
+        <span>{workspace.name}</span>
         <ChevronRight size={15} />
         <span className="font-medium text-[#19382D]">
           Overview

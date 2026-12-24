@@ -142,7 +142,7 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
         navigate("/signin");
       } else {
         localStorage.setItem("access_token", data.access_token);
-        navigate("/dashboard", { replace: true });
+        navigate("/workspaces", { replace: true });
       }
     } catch (error) {
       console.error("Error:", error);

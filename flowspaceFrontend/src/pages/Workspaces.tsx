@@ -26,7 +26,6 @@ const Workspaces = () => {
         },
       });
       const data = await response.json();
-      console.log(data)
       setWorkspaces(data);
     };
 

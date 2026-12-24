@@ -1,5 +1,6 @@
 import { ArrowUpRight, Folder, Users } from "lucide-react";
 import type { Workspace } from "../../types";
+import { useNavigate } from "react-router-dom";
 
 
 type WorkspaceCardProps = {
@@ -7,8 +8,10 @@ type WorkspaceCardProps = {
 };
 
 const WorkspaceCard = ({ workspace }: WorkspaceCardProps) => {
+
+    const navigate = useNavigate();
   return (
-    <div className="flex cursor-pointer flex-col rounded-2xl border border-[#dce5dc] bg-white p-5 transition-all hover:border-[#235440]/40 hover:shadow-md">
+    <div onClick={() => navigate(`/workspaces/${workspace.id}`)} className="flex cursor-pointer flex-col rounded-2xl border border-[#dce5dc] bg-white p-5 transition-all hover:border-[#235440]/40 hover:shadow-md">
 
       
       <div className="flex items-center justify-between">

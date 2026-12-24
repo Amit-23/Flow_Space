@@ -33,4 +33,22 @@ class Workspace(Base):
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
     owner:Mapped["User"] = relationship("User",back_populates="workspaces")
+
+    projects:Mapped[list["Project"]] = relationship("Project",back_populates="workspace",cascade="all, delete-orphan")
+
+class Project(Base):
+    __tablename__ = "projects"
+    id:Mapped[int] = mapped_column(primary_key=True,index=True)
+    name:Mapped[str] = mapped_column(nullable=False)
+    description:Mapped[str | None] = mapped_column(String)
+    workspace_id:Mapped[int] = mapped_column(ForeignKey("workspaces.id"),index=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+    workspace:Mapped["Workspace"] = relationship("Workspace",back_populates="projects")
+
+
     

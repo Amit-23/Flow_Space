@@ -4,7 +4,6 @@ from flowspacebackend.database import Base,engine
 from flowspacebackend.routers import auth, users, workspace,projects
 
 app = FastAPI()
-Base.metadata.create_all(bind=engine)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

@@ -1,13 +1,45 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import type { Workspace } from "../../types";
+import type { Project, Workspace } from "../../types";
 import DashboardLayout from "../layout/DashboardLayout";
 import StatsCard from "../dashboard/StatsCard";
 import RecentProjects from "../dashboard/RecentProjects";
 const WorkspaceDashboard = () => {
     const {workspaceId} = useParams();
     const [workspace,setWorkspace] = useState<Workspace | null>(null);
+     const [projects, setProjects] = useState<Project[]>([]);
+  const handleProjectCreated = (project: Project) => {
+    setProjects((prevProjects) => [...prevProjects, project]);
+  };
+  useEffect(() => {
+  const fetchProjects = async () => {
+    if (!workspaceId) return;
 
+    try {
+      const response = await fetch(
+        `http://localhost:8000/workspace/${workspaceId}/projects`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch projects");
+      }
+
+      const data = await response.json();
+      setProjects(data);
+
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+    }
+  };
+
+  fetchProjects();
+}, [workspaceId]);
     useEffect(() => {
         const fetchWorkspace = async () => {
             if (!workspaceId) return;
@@ -44,13 +76,13 @@ const WorkspaceDashboard = () => {
       </div>
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <StatsCard title="Total projects" value="0" />
+        <StatsCard title="Total projects" value={String(projects.length)} />
         <StatsCard title="Active tasks" value="0" />
         <StatsCard title="Completed tasks" value="0" />
         <StatsCard title="Team members" value="1" />
       </div>
 
-      <RecentProjects />
+      <RecentProjects projects={projects} onProjectCreated={handleProjectCreated} />
 
     </div>
   </DashboardLayout>

@@ -1,13 +1,18 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import type { Project } from "../../types";
+
+
 
 type CreateProjectModalProps = {
   onClose: () => void;
+  onCreated: (project: Project) => void;
 };
 
 const CreateProjectModal = ({
   onClose,
+  onCreated
 }: CreateProjectModalProps) => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -33,7 +38,7 @@ const CreateProjectModal = ({
     if (response.ok) {
       // Handle successful project creation
     }
-
+    onCreated(data);
     onClose();
   };
 

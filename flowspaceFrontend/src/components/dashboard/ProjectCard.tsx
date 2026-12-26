@@ -4,6 +4,7 @@ import {
   ListTodo,
 } from "lucide-react";
 
+import { useNavigate } from "react-router-dom";
 import type { Project } from "../../types";
 
 type ProjectCardProps = {
@@ -11,10 +12,21 @@ type ProjectCardProps = {
 };
 
 const ProjectCard = ({ project }: ProjectCardProps) => {
-  return (
-    <div className="flex cursor-pointer flex-col rounded-2xl border border-[#DCE4DD] bg-white p-5 transition-all hover:border-[#235440]/40 hover:shadow-md">
+  const navigate = useNavigate();
 
-      <div className="flex items-center justify-between">
+  const handleClick = () => {
+    navigate(
+      `/workspaces/${project.workspace_id}/projects/${project.id}`
+    );
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      className="flex w-full cursor-pointer flex-col rounded-2xl border border-[#DCE4DD] bg-white p-5 text-left transition-all hover:border-[#235440]/40 hover:shadow-md"
+    >
+      <div className="flex w-full items-center justify-between">
         <div className="flex size-12 items-center justify-center rounded-xl bg-[#E8F0E7]">
           <FolderKanban
             size={24}
@@ -38,33 +50,11 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
         </p>
       </div>
 
-      <div className="mt-5">
-        <div className="mb-2 flex items-center justify-between">
-          <span className="text-sm text-[#637269]">
-            Progress
-          </span>
-
-          <span className="text-sm font-medium text-[#235440]">
-            0%
-          </span>
-        </div>
-
-        <div className="h-1.5 w-full rounded-full bg-[#E8F0E7]" />
+      <div className="mt-5 flex w-full items-center gap-2 border-t border-[#DCE4DD] pt-4 text-sm text-[#637269]">
+        <ListTodo size={16} />
+        <span>View project tasks</span>
       </div>
-
-      <div className="mt-5 flex items-center justify-between border-t border-[#DCE4DD] pt-4">
-
-        <div className="flex items-center gap-2 text-sm text-[#637269]">
-          <ListTodo size={16} />
-          <span>0 tasks</span>
-        </div>
-
-        <div className="flex size-8 items-center justify-center rounded-full bg-[#DCE8DE] text-xs font-medium text-[#235440]">
-          AS
-        </div>
-
-      </div>
-    </div>
+    </button>
   );
 };
 

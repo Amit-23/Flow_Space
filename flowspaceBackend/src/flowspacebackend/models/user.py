@@ -18,6 +18,11 @@ class User(Base):
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
     workspaces: Mapped[list["Workspace"]] = relationship("Workspace", back_populates="owner",cascade="all, delete-orphan")
+    assigned_tasks: Mapped[list["Task"]] = relationship(
+        "Task",
+        back_populates="assignee",
+        passive_deletes=True
+    )
 
 class Workspace(Base):
     __tablename__ = "workspaces"
@@ -35,11 +40,6 @@ class Workspace(Base):
     owner:Mapped["User"] = relationship("User",back_populates="workspaces")
 
     projects:Mapped[list["Project"]] = relationship("Project",back_populates="workspace",cascade="all, delete-orphan")
-    assigned_tasks: Mapped[list["Task"]] = relationship(
-    "Task",
-    back_populates="assignee",
-    passive_deletes=True    
-    )
 
 class Project(Base):
     __tablename__ = "projects"

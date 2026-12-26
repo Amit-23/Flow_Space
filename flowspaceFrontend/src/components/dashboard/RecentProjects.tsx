@@ -1,45 +1,15 @@
 import { FolderPlus, Plus } from "lucide-react";
 import ProjectCard from "./ProjectCard";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import CreateProjectModal from "../projects/CreateProjectModal";
 import type { Project } from "../../types";
-import { useParams } from "react-router-dom";
+type RecentProjectsProps = {
+  projects: Project[];
+  onProjectCreated: (project: Project) => void;
+};
 
-const RecentProjects = () => {
+const RecentProjects = ({ projects, onProjectCreated }: RecentProjectsProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [projects, setProjects] = useState<Project[]>([]);
-  const {workspaceId} = useParams()
-
- useEffect(() => {
-  const fetchProjects = async () => {
-    if (!workspaceId) return;
-
-    try {
-      const response = await fetch(
-        `http://localhost:8000/workspace/${workspaceId}/projects`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("access_token")}`,
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch projects");
-      }
-
-      const data = await response.json();
-      setProjects(data);
-
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    }
-  };
-
-  fetchProjects();
-}, [workspaceId]);
-
   return (
     <section>
       <div className="mb-4 flex items-center justify-between">
@@ -97,6 +67,7 @@ const RecentProjects = () => {
       {isOpen && (
         <CreateProjectModal
           onClose={() => setIsOpen(false)}
+          onCreated={onProjectCreated}
         />
       )}
     </section>

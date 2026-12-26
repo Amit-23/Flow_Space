@@ -3,6 +3,7 @@ import SignUp from "./components/signup";
 import { BrowserRouter,Routes,Route,Navigate} from "react-router-dom";
 import Workspaces from "./pages/Workspaces";
 import WorkspaceDashboard from "./components/workspace/WorkspaceDashboard";
+import ProjectDetails from "./pages/ProjectDetails";
   function App(){
     return (
       <BrowserRouter>
@@ -12,6 +13,7 @@ import WorkspaceDashboard from "./components/workspace/WorkspaceDashboard";
         <Route path="/signin" element={<SignIn/>}/>
         <Route path="/workspaces" element={<Workspaces/>}/>
         <Route path="/workspaces/:workspaceId" element={<WorkspaceDashboard/>}/>
+        <Route path="/workspaces/:workspaceId/projects/:projectId" element={<ProjectDetails />}/>
 
       </Routes>
       
